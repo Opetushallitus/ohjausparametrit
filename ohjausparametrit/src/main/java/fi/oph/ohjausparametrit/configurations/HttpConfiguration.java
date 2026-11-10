@@ -10,7 +10,7 @@ public class HttpConfiguration {
 
   @Bean
   public AsyncHttpClient commonHttpClient() {
-    AsyncHttpClient client = Dsl.asyncHttpClient();
+    AsyncHttpClient client = Dsl.asyncHttpClient(Dsl.config().setHttp2Enabled(false));
     return client;
   }
 }

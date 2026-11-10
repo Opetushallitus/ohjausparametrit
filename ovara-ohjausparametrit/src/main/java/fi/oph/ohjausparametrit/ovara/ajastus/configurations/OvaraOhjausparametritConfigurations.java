@@ -15,7 +15,7 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 public class OvaraOhjausparametritConfigurations {
   @Bean
   public AsyncHttpClient commonHttpClient() {
-    AsyncHttpClient client = Dsl.asyncHttpClient();
+    AsyncHttpClient client = Dsl.asyncHttpClient(Dsl.config().setHttp2Enabled(false));
     return client;
   }
 }
