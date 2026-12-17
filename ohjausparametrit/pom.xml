@@ -165,6 +165,12 @@
       <artifactId>logback-access-tomcat</artifactId>
     </dependency>
 
+    <!-- JSON-lokitus: logback-konfiguraatioiden enkooderi, ks. StackTraceArrayJsonProvider -->
+    <dependency>
+      <groupId>net.logstash.logback</groupId>
+      <artifactId>logstash-logback-encoder</artifactId>
+    </dependency>
+
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-test-classic</artifactId>

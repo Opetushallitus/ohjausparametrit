@@ -41,7 +41,13 @@ public class SiirtotiedostoAjastusService {
     this.siirtotiedostoProperties = siirtotiedostoProperties;
   }
 
-  public String createNextSiirtotiedosto() {
+  /**
+   * Muodostaa siirtotiedostot edellisen onnistuneen ajon jälkeen muuttuneista ohjausparametreista.
+   *
+   * @return true, jos siirtotiedostot muodostettiin ja ajo kirjattiin onnistuneeksi; false, jos
+   *     muodostus epäonnistui ja ajo kirjattiin epäonnistuneeksi
+   */
+  public boolean createNextSiirtotiedosto() {
     logger.info("Creating siirtotiedosto by ajastus!");
     SiirtotiedostoProsessi latest = siirtotiedostoProsessiRepository.findLatestSuccessful();
     logger.info("Latest: {}", latest);
@@ -86,6 +92,7 @@ public class SiirtotiedostoAjastusService {
       uusi.setSuccess(true);
       uusi.setRunEnd(OffsetDateTime.now());
       siirtotiedostoProsessiRepository.save(uusi);
+      return true;
     } catch (Throwable t) {
       logger.error(
           "{} Tapahtui virhe muodostettaessa ajastettua siirtotiedostoa:",
@@ -96,7 +103,7 @@ public class SiirtotiedostoAjastusService {
       uusi.setInfo(null);
       uusi.setRunEnd(OffsetDateTime.now());
       siirtotiedostoProsessiRepository.save(uusi);
+      return false;
     }
-    return "DONE";
   }
 }
